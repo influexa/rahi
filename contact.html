@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Rahi Travel Agency for a quote.">
+    <title>Contact Us - Rahi Travel Agency</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/home.css">
+    <link rel="stylesheet" href="css/components/nav.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <!-- Header -->
+    <header id="header">
+        <!-- Header injected by js/header.js -->
+    </header>
+
+    <main class="contact-page">
+        <div class="container" style="max-width: 800px; padding-top: 50px; padding-bottom: 50px;">
+            <div class="contact-intro text-center">
+                <div
+                    style="display: inline-block; background: #eef; padding: 10px; border-radius: 50%; margin-bottom: 10px;">
+                    <!-- Simple Mail Icon if needed, or just text -->
+                    📧
+                </div>
+                <h2>Get a quote</h2>
+                <p style="color: var(--text-light);">Please share your details below and our holiday expert will get in
+                    touch with you.</p>
+            </div>
+
+            <!-- Airmail Form Container -->
+            <div class="airmail-container">
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fname">Name *</label>
+                            <div class="flex" style="gap: 10px;">
+                                <input type="text" id="fname" placeholder="First Name" required>
+                                <input type="text" id="lname" placeholder="Last Name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="left-col">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="example@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="right-col">
+                            <div class="form-group h-100">
+                                <label for="message">Message:</label>
+                                <textarea id="message"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn"
+                            style="background-color: #3b6e8f; color: white; padding: 10px 50px; border-radius: 4px;">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script src="js/script.js" defer></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/footer.js"></script>
+</body>
+
+</html>

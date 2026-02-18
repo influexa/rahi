@@ -1,0 +1,190 @@
+/* ============================================
+   Dubai Packages Page Styles
+   ============================================ */
+
+/* Dubai Hero */
+.dubai-hero {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  margin-top: 70px;
+}
+
+.dubai-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+}
+
+.dubai-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+  z-index: -1;
+}
+
+.dubai-hero-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-5);
+}
+
+.dubai-hero-title {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--color-text-light);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .dubai-hero {
+    height: 300px;
+  }
+  
+  .dubai-hero-title {
+    font-size: 40px;
+  }
+}
+
+/* Dubai Packages Section */
+.dubai-packages-section {
+  padding: var(--space-8) 0;
+  background-color: var(--color-bg-light);
+  min-height: calc(100vh - 470px);
+}
+
+.dubai-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 1200px) {
+  .dubai-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dubai-packages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dubai Package Card */
+.dubai-card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+.dubai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.dubai-card .card-image {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.dubai-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dubai-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.dubai-card .card-content {
+  padding: var(--space-4);
+}
+
+.dubai-card .card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+  line-height: 1.3;
+}
+
+.dubai-card .card-duration {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.dubai-card .card-features {
+  margin-bottom: var(--space-4);
+}
+
+.dubai-card .card-features ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1) var(--space-2);
+}
+
+.dubai-card .card-features li {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  line-height: 1.4;
+}
+
+.dubai-card .card-features li::before {
+  content: '✓';
+  color: var(--color-accent);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.dubai-card .card-price-section {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.dubai-card .price-per-person {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.dubai-card .price-per-person .currency {
+  font-size: 14px;
+}
+
+.dubai-card .price-per-person .label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.dubai-card .price-total {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+.dubai-card .price-total .currency {
+  font-weight: 600;
+}

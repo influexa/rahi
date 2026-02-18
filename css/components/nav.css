@@ -1,0 +1,126 @@
+/* Header - Apple Style (New Design) */
+header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  top: 8px;
+  left: 20px;
+  right: 20px;
+  z-index: 1000;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px !important;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 38px;
+  width: auto;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+  margin: 0 20px 0 0;
+  padding: 0;
+  align-items: center;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #666;
+  font-weight: 500;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding-bottom: 4px;
+  text-transform: none;
+  /* Override potential uppercase */
+  letter-spacing: normal;
+}
+
+header nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+header nav ul li a:hover {
+  color: var(--color-primary);
+}
+
+header nav ul li a:hover::after {
+  width: 100%;
+}
+
+header nav ul li a.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+header nav ul li a.active::after {
+  width: 100%;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--color-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block !important;
+  }
+
+  header nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--color-bg-white);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 16px 16px;
+  }
+
+  header nav ul.active {
+    display: flex;
+  }
+}
