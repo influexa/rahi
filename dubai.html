@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/components/nav.css">
   <link rel="stylesheet" href="css/components/button.css">
   <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/lazy-loading.css">
   <link rel="stylesheet" href="css/pages/dubai.css">
 
   <!-- Font Awesome -->
@@ -47,7 +48,7 @@
           <!-- Package 1: Breathtaking Dubai Gateway -->
           <div class="dubai-card reveal">
             <div class="card-image img-zoom">
-              <img src="assets/international/dubai/breathtaking-dubai-gateway.webp" alt="Breathtaking Dubai Gateway">
+              <img data-src="assets/international/dubai/breathtaking-dubai-gateway.webp" alt="Breathtaking Dubai Gateway" loading="lazy">
             </div>
             <div class="card-content">
               <h3 class="card-title">Breathtaking Dubai Gateway</h3>
@@ -160,3 +161,6 @@
 </body>
 
 </html>
+  <script src="js/header.js" defer></script>
+  <script src="js/footer.js" defer></script>
+  <script src="js/lazy-loading.js" defer></script>

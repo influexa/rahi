@@ -1,0 +1,120 @@
+/* ============================================
+   Lazy Loading Components
+   ============================================ */
+
+/* Image Loading States */
+.img-lazy {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.img-lazy.loaded {
+  opacity: 1;
+}
+
+/* Loading Placeholder */
+.img-placeholder {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ccc' viewBox='0 0 24 24'%3E%3Cpath d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.3;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Card Image Loading */
+.card-image {
+  position: relative;
+  background-color: #f5f5f5;
+}
+
+.card-image.loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+}
+
+.card-image img {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.card-image img.loading {
+  opacity: 0;
+}
+
+.card-image img.loaded {
+  opacity: 1;
+}
+
+/* Hero Video Loading */
+.hero-video {
+  background-color: #000;
+}
+
+.hero-video.loading {
+  background: linear-gradient(45deg, #333 25%, #555 50%, #333 75%);
+  background-size: 200% 200%;
+  animation: loading-shimmer 2s infinite;
+}
+
+/* Blur-up effect for progressive loading */
+.img-blur-up {
+  filter: blur(5px);
+  transition: filter 0.3s ease-in-out;
+}
+
+.img-blur-up.loaded {
+  filter: blur(0);
+}
+
+/* Loading spinner for critical images */
+.img-loading-spinner {
+  position: relative;
+}
+
+.img-loading-spinner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.img-loading-spinner.loading::after {
+  opacity: 1;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,29 @@
+# Large media files that shouldn't be in Git
+*.mp4
+*.mov
+*.avi
+
+# Large PNG files (use WebP instead)
+assets/hero.png
+
+# Development files
+node_modules/
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/settings.json
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Build files
+dist/
+build/
+
+# Environment files
+.env
+.env.local

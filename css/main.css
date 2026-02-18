@@ -278,9 +278,19 @@ p {
     transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal.revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Image loading improvements */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[data-src] {
+  background-color: #f5f5f5;
 }
 
 /* Text Utilities */
